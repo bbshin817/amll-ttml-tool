@@ -35,8 +35,6 @@ import {
 	cmdSyncStart,
 	cmdUndo,
 	cmdUnselectAll,
-	cmdVolumeDown,
-	cmdVolumeUp,
 } from "$/modules/keyboard/commands";
 import type { KeyBindingsConfig } from "$/utils/keybindings";
 
@@ -81,8 +79,6 @@ export const keyMoveLastWordAndPlayAtom = cmdMoveLastWordAndPlay.atom;
 export const keyPlayPauseAtom = cmdPlayPause.atom;
 export const keySeekForwardAtom = cmdSeekForward.atom;
 export const keySeekBackwardAtom = cmdSeekBackward.atom;
-export const keyVolumeUpAtom = cmdVolumeUp.atom;
-export const keyVolumeDownAtom = cmdVolumeDown.atom;
 export const keyPlaybackRateUpAtom = cmdPlaybackRateUp.atom;
 export const keyPlaybackRateDownAtom = cmdPlaybackRateDown.atom;
 export const keyPlaybackRateResetAtom = cmdPlaybackRateReset.atom;

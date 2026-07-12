@@ -121,14 +121,14 @@ export const cmdSwitchPreviewMode = registerCommand(
 
 export const cmdMoveNextWord = registerCommand(
 	"moveNextWord",
-	["KeyD"],
+	["KeyI"],
 	t("settingsDialog.keybindings.moveNextWord"),
 	"Sync",
 );
 
 export const cmdMovePrevWord = registerCommand(
 	"movePrevWord",
-	["KeyA"],
+	["KeyE"],
 	t("settingsDialog.keybindings.movePrevWord"),
 	"Sync",
 );
@@ -156,7 +156,7 @@ export const cmdMovePrevWordAndPlay = registerCommand(
 
 export const cmdMoveNextWordAndPlay = registerCommand(
 	"moveNextWordAndPlay",
-	["KeyY"],
+	["KeyU"],
 	t("settingsDialog.keybindings.moveNextWordAndPlay"),
 	"Sync",
 );
@@ -218,20 +218,6 @@ export const cmdSeekBackward = registerCommand(
 	"seekBackward",
 	["ArrowLeft"],
 	t("settingsDialog.keybindings.seekBackward"),
-	"Audio",
-);
-
-export const cmdVolumeUp = registerCommand(
-	"volumeUp",
-	["ArrowUp"],
-	t("settingsDialog.keybindings.volumeUp"),
-	"Audio",
-);
-
-export const cmdVolumeDown = registerCommand(
-	"volumeDown",
-	["ArrowDown"],
-	t("settingsDialog.keybindings.volumeDown"),
 	"Audio",
 );
 

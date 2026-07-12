@@ -52,8 +52,6 @@ import {
 	keyPlayPauseAtom,
 	keySeekBackwardAtom,
 	keySeekForwardAtom,
-	keyVolumeDownAtom,
-	keyVolumeUpAtom,
 } from "$/states/keybindings.ts";
 import { useKeyBindingAtom } from "$/utils/keybindings.ts";
 import { msToTimestamp } from "$/utils/timestamp.ts";
@@ -81,14 +79,6 @@ const AudioPlaybackKeyBinding = memo(() => {
 			Math.max(audioEngine.musicCurrentTime - Math.max(seekStepSeconds, 0), 0),
 		);
 	}, [seekStepSeconds]);
-
-	useKeyBindingAtom(keyVolumeUpAtom, () => {
-		store.set(volumeAtom, (v) => Math.min(1, v + 0.1));
-	}, [store]);
-
-	useKeyBindingAtom(keyVolumeDownAtom, () => {
-		store.set(volumeAtom, (v) => Math.max(0, v - 0.1));
-	}, [store]);
 
 	useKeyBindingAtom(keyPlaybackRateUpAtom, () => {
 		store.set(playbackRateAtom, (v) => Math.min(4, v + 0.25));
