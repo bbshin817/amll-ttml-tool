@@ -139,6 +139,12 @@
 				"middleKey": "Middle of key down & up",
 				"firstKeyDownLegacy": "First key down time (legacy)"
 			},
+			"syllableTimestampDisplayMode": "Syllable Timestamp Display",
+			"syllableTimestampDisplayModeDesc": "Choose how syllable start and end times are shown in the timing editor.",
+			"syllableTimestampDisplayModeOptions": {
+				"hover": "Show after hovering for 1 second",
+				"always": "Always show (current style)"
+			},
 			"keyBindingTrigger": "Key Binding Trigger",
 			"keyBindingTriggerDesc": "Determines whether shortcuts are triggered when a key is pressed or released.",
 			"keyBindingTriggerOptions": {

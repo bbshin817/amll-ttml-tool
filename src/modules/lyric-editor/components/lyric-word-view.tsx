@@ -17,10 +17,11 @@ import {
 	SplitVerticalRegular,
 	TaskListLtrRegular,
 } from "@fluentui/react-icons";
-import { ContextMenu, IconButton, TextField } from "@radix-ui/themes";
+import { ContextMenu, IconButton, TextField, Tooltip } from "@radix-ui/themes";
 import classNames from "classnames";
 import { type Atom, atom, useAtomValue, useSetAtom, useStore } from "jotai";
 import { useSetImmerAtom } from "jotai-immer";
+import { Tooltip as TooltipPrimitive } from "radix-ui";
 import {
 	type FC,
 	type MouseEvent,
@@ -43,6 +44,8 @@ import {
 	LayoutMode,
 	layoutModeAtom,
 	showTimestampsAtom,
+	SyllableTimestampDisplayMode,
+	syllableTimestampDisplayModeAtom,
 } from "$/modules/settings/states/index.ts";
 import { visualizeTimestampUpdateAtom } from "$/modules/settings/states/sync.ts";
 import { splitWordDialogAtom } from "$/states/dialogs.ts";
@@ -732,6 +735,7 @@ const LyricSyncWordView: FC<{
 	displayWord: string;
 	isWordBlank: boolean;
 }> = ({ syncId, line, startTime, endTime, displayWord, isWordBlank }) => {
+	const { t } = useTranslation();
 	const isWordSelectedAtom = useMemo(
 		() => atom((get) => get(selectedWordsAtom).has(syncId)),
 		[syncId],
@@ -750,10 +754,19 @@ const LyricSyncWordView: FC<{
 	const setSelectedLines = useSetImmerAtom(selectedLinesAtom);
 	const visualizeTimestampUpdate = useAtomValue(visualizeTimestampUpdateAtom);
 	const showTimestamps = useAtomValue(showTimestampsAtom);
+	const syllableTimestampDisplayMode = useAtomValue(
+		syllableTimestampDisplayModeAtom,
+	);
 	const showEndTimeAsDuration = useAtomValue(showEndTimeAsDurationAtom);
 	const highlightErrors = useAtomValue(highlightErrorsAtom);
 	const highlightActiveWord = useAtomValue(highlightActiveWordAtom);
 	const toolMode = useAtomValue(toolModeAtom);
+	const showHoverTimestamps =
+		showTimestamps &&
+		syllableTimestampDisplayMode === SyllableTimestampDisplayMode.Hover;
+	const showInlineTimestamps =
+		showTimestamps &&
+		syllableTimestampDisplayMode === SyllableTimestampDisplayMode.Always;
 
 	const startTimeRef = useRef<HTMLDivElement>(null);
 	const endTimeRef = useRef<HTMLDivElement>(null);
@@ -812,6 +825,7 @@ const LyricSyncWordView: FC<{
 			classNames(
 				styles.lyricWord,
 				styles.sync,
+				showHoverTimestamps && styles.hoverTimestamp,
 				isWordSelected && styles.selected,
 				isWordBlank && styles.blank,
 				isWordActive && highlightActiveWord && styles.active,
@@ -831,10 +845,11 @@ const LyricSyncWordView: FC<{
 			highlightActiveWord,
 			showTimestamps,
 			highlightErrors,
+			showHoverTimestamps,
 		],
 	);
 
-	return (
+	const wordView = (
 		<div
 			className={className}
 			onClick={(evt) => {
@@ -850,13 +865,13 @@ const LyricSyncWordView: FC<{
 				});
 			}}
 		>
-			{showTimestamps && (
+			{showInlineTimestamps && (
 				<div className={classNames(styles.startTime)} ref={startTimeRef}>
 					{msToTimestamp(startTime)}
 				</div>
 			)}
 			<div className={styles.displayWord}>{displayWord}</div>
-			{showTimestamps && (
+			{showInlineTimestamps && (
 				<div className={classNames(styles.endTime)} ref={endTimeRef}>
 					{showEndTimeAsDuration
 						? `+${endTime - startTime}ms`
@@ -864,6 +879,37 @@ const LyricSyncWordView: FC<{
 				</div>
 			)}
 		</div>
+	);
+
+	if (!showHoverTimestamps) return wordView;
+
+	return (
+		<TooltipPrimitive.Provider delayDuration={1000} skipDelayDuration={0}>
+			<Tooltip
+				className={styles.timestampTooltipContent}
+				delayDuration={1000}
+				disableHoverableContent
+				content={
+					<span className={styles.timestampTooltip}>
+						<span>
+							{t("ribbonBar.editMode.startTime", "開始時刻")}: {" "}
+							{msToTimestamp(startTime)}
+						</span>
+						<span>
+							{showEndTimeAsDuration
+								? t("ribbonBar.editMode.duration", "長さ")
+								: t("ribbonBar.editMode.endTime", "終了時刻")}
+							: {" "}
+							{showEndTimeAsDuration
+								? `+${endTime - startTime}ms`
+								: msToTimestamp(endTime)}
+						</span>
+					</span>
+				}
+			>
+				{wordView}
+			</Tooltip>
+		</TooltipPrimitive.Provider>
 	);
 };
 

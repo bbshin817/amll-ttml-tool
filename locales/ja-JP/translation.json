@@ -139,6 +139,12 @@
 				"middleKey": "キーを押してから離すまでの中間",
 				"firstKeyDownLegacy": "最初にキーを押した時刻（旧方式）"
 			},
+			"syllableTimestampDisplayMode": "音節の時刻表示",
+			"syllableTimestampDisplayModeDesc": "タイミング編集画面で音節の開始時刻と終了時刻を表示する方法を設定します。",
+			"syllableTimestampDisplayModeOptions": {
+				"hover": "1秒ホバー後に表示",
+				"always": "常に表示（従来方式）"
+			},
 			"keyBindingTrigger": "ショートカットの発動タイミング",
 			"keyBindingTriggerDesc": "ショートカットを、キーを押したときに発動するか、離したときに発動するかを設定します。",
 			"keyBindingTriggerOptions": {
