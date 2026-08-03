@@ -28,6 +28,12 @@
 		border-right: solid 1px var(--gray-a5);
 	}
 
+	&.hoverTimestamp {
+		min-width: 2em;
+		padding: var(--space-1) var(--space-2);
+		justify-content: center;
+	}
+
 	&.dropLeft {
 		border-left: solid 3px var(--accent-a11);
 	}
@@ -142,6 +148,24 @@
 
 .endTime {
 	background-color: var(--red-a4);
+}
+
+.timestampTooltip {
+	display: inline-flex;
+	flex-direction: column;
+	gap: 0.125em;
+}
+
+.timestampTooltipContent {
+	background-color: #111;
+
+	& :global(.rt-TooltipText) {
+		color: #fff;
+	}
+
+	& :global(.rt-TooltipArrow) {
+		fill: #111;
+	}
 }
 
 .endTimeButton {

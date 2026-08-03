@@ -12,6 +12,11 @@ export enum LayoutMode {
 	Advance = "advance",
 }
 
+export enum SyllableTimestampDisplayMode {
+	Hover = "hover",
+	Always = "always",
+}
+
 export const latencyTestBPMAtom = atomWithStorage("latencyTestBPM", 120);
 
 export const syncJudgeModeAtom = atomWithStorage(
@@ -51,6 +56,11 @@ export const autosaveIntervalAtom = atomWithStorage("autosaveInterval", 10);
 export const autosaveLimitAtom = atomWithStorage("autosaveLimit", 10);
 
 export const showTimestampsAtom = atomWithStorage("showTimestamps", true);
+
+export const syllableTimestampDisplayModeAtom = atomWithStorage(
+	"syllableTimestampDisplayMode",
+	SyllableTimestampDisplayMode.Hover,
+);
 
 export const highlightActiveWordAtom = atomWithStorage(
 	"highlightActiveWord",

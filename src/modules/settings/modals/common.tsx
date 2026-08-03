@@ -24,9 +24,11 @@ import {
 	autosaveLimitAtom,
 	LayoutMode,
 	layoutModeAtom,
+	SyllableTimestampDisplayMode,
 	SyncJudgeMode,
 	smartFirstWordAtom,
 	smartLastWordAtom,
+	syllableTimestampDisplayModeAtom,
 	syncJudgeModeAtom,
 } from "$/modules/settings/states";
 import { syncTimeOffsetAtom } from "$/modules/settings/states/sync.ts";
@@ -44,6 +46,8 @@ const languageOptions: readonly string[] = Object.keys(resources);
 export const SettingsCommonTab = () => {
 	const [layoutMode, setLayoutMode] = useAtom(layoutModeAtom);
 	const [syncJudgeMode, setSyncJudgeMode] = useAtom(syncJudgeModeAtom);
+	const [syllableTimestampDisplayMode, setSyllableTimestampDisplayMode] =
+		useAtom(syllableTimestampDisplayModeAtom);
 	const [keyBindingTriggerMode, setKeyBindingTriggerMode] = useAtom(
 		keyBindingTriggerModeAtom,
 	);
@@ -212,6 +216,55 @@ export const SettingsCommonTab = () => {
 										</Select.Item>
 										<Select.Item value={SyncJudgeMode.FirstKeyDownTimeLegacy}>
 											{t("settings.common.syncJudgeModeOptions.firstKeyDownLegacy", "最初にキーを押した時刻（旧方式）")}
+										</Select.Item>
+									</Select.Content>
+								</Select.Root>
+							</Flex>
+						</Box>
+					</Flex>
+				</Card>
+
+				<Card>
+					<Flex gap="3" align="center">
+						<Timer24Regular />
+						<Box flexGrow="1">
+							<Flex align="center" justify="between" gap="4">
+								<Flex direction="column" gap="1">
+									<Text>
+										{t(
+											"settings.common.syllableTimestampDisplayMode",
+											"音節の時刻表示",
+										)}
+									</Text>
+									<Text size="1" color="gray">
+										{t(
+											"settings.common.syllableTimestampDisplayModeDesc",
+											"タイミング編集画面で音節の開始時刻と終了時刻を表示する方法を設定します。",
+										)}
+									</Text>
+								</Flex>
+
+								<Select.Root
+									value={syllableTimestampDisplayMode}
+									onValueChange={(v) =>
+										setSyllableTimestampDisplayMode(
+											v as SyllableTimestampDisplayMode,
+										)
+									}
+								>
+									<Select.Trigger />
+									<Select.Content>
+										<Select.Item value={SyllableTimestampDisplayMode.Hover}>
+											{t(
+												"settings.common.syllableTimestampDisplayModeOptions.hover",
+												"1秒ホバー後に表示",
+											)}
+										</Select.Item>
+										<Select.Item value={SyllableTimestampDisplayMode.Always}>
+											{t(
+												"settings.common.syllableTimestampDisplayModeOptions.always",
+												"常に表示（従来方式）",
+											)}
 										</Select.Item>
 									</Select.Content>
 								</Select.Root>
